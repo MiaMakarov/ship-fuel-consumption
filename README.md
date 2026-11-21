@@ -4,11 +4,13 @@ A regression model that predicts fuel consumption (in litres) for a given voyage
 
 Individual assignment for INSY 674 (Enterprise Data Science), McGill MMA, Fall 2026.
 
+This project adapts the steps of the end-to-end machine learning project from Aurélien Géron's *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (3rd edition) to a new dataset and use case: predicting ship fuel consumption. The goal was to practice each step of the data science lifecycle on a regression problem.
+
 ## Why it matters
 
 Being able to predict fuel consumption ahead of a voyage is very important in the shipping industry. It supports voyage planning, cost estimation, and performance monitoring for chartering operations.
 
-At my last job, we would often provide our charterer clients bunker estimates for their vessels, using distance to go, a sea margin for expected weather, and their average daily fuel consumption (or their charter party agreed daily fuel consumption). Our voyages were much longer than these short voyages in the Nigerian waterways, so our consumption estimates were metric tons, not litres.
+As an Operations Analyst in vessel performance monitoring, I would often provide our charterer clients bunker estimates for their vessels, using distance to go, a sea margin for expected weather, and their average daily fuel consumption (or their charter party agreed daily fuel consumption). Our voyages were much longer than these short voyages in the Nigerian waterways, so our consumption estimates were metric tons, not litres.
 
 ## Data
 
@@ -39,6 +41,7 @@ This data is definitely synthetic. The distances do not match up based on the it
 
 - The training error is much lower than the cross-validated error (392.2 vs 1036.80), which usually means that the model has overfit the training set.
 - The test RMSE (1037.56) is very close to the 1037 from the cross validation, which shows the final model performs pretty consistently.
+- The test RMSE is about a fifth of the spread in fuel consumption across test voyages (standard deviation ≈ 4,820 L), which gives an R² of about 0.95 (calculated from the test RMSE and the test set). The model explains about 95% of the variation in fuel consumption, but an error of about 1,000 L is large for the shortest voyages.
 - Distance and ship types are relied on the most when predicting fuel consumption (feature importance of 0.68 for distance and 0.22 for Tanker Ship).
 
 ## How to run
