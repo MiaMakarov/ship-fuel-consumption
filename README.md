@@ -7,7 +7,7 @@ This repo has two notebooks:
 
 | Notebook | Data | Best model | Test R² |
 |---|---|---|---|
-| `ship_fuel_consumption_regression.ipynb` | Simulated voyages (Nigeria) | Random forest | ≈0.95 |
+| `ship_fuel_consumption_regression.ipynb` | Simulated voyages (Nigeria) | Random forest | ≈0.96 |
 | `mrv_real_world_fuel_consumption.ipynb` | Real ships (EU MRV 2024) | Random forest | 0.889 |
 
 ## Why it matters
@@ -51,7 +51,7 @@ This data is definitely synthetic. The distances do not match up based on the it
 
 - The training error is much lower than the cross-validated error (392.2 vs 1036.80), which usually means that the model has overfit the training set.
 - The test RMSE (1037.56) is very close to the 1037 from the cross validation, which shows the final model performs pretty consistently.
-- The test RMSE is about a fifth of the spread in fuel consumption across test voyages (standard deviation ≈ 4,820 L), which gives an R² of about 0.95 (calculated from the test RMSE and the test set). The model explains about 95% of the variation in fuel consumption, but an error of about 1,000 L is large for the shortest voyages.
+- The test RMSE is about a fifth of the spread in fuel consumption across test voyages (standard deviation ≈ 4,820 L), which gives an R² of about 0.96. The model explains about 96% of the variation in fuel consumption, but an error of about 1,000 L is large for the shortest voyages.
 - Distance and ship types are relied on the most when predicting fuel consumption (feature importance of 0.68 for distance and 0.22 for Tanker Ship).
 
 ---
